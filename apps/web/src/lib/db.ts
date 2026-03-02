@@ -1,3 +1,3 @@
 // Re-export database client from @announckit/db
-// Full implementation in Sprint 1.2
-export {};
+export { db } from "@announckit/db";
+export * from "@announckit/db";
