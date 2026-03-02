@@ -1,11 +1,16 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { auth } from '@/lib/auth';
 
-export function middleware(request: NextRequest) {
-  // Auth check handled by NextAuth — middleware scaffold
-  return NextResponse.next();
-}
+export default auth((req) => {
+  const { pathname } = req.nextUrl;
+  const session = req.auth;
+
+  if (pathname.startsWith('/dashboard') && !session) {
+    const loginUrl = new URL('/login', req.url);
+    loginUrl.searchParams.set('callbackUrl', req.url);
+    return Response.redirect(loginUrl);
+  }
+});
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: ['/dashboard/:path*'],
 };
