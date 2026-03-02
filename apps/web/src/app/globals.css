@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --amber: #f59e0b;
+  --amber-dark: #d97706;
+}
+
+body {
+  background: #0a0a0a;
+  color: #f5f5f5;
+}
